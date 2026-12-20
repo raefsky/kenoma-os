@@ -8,6 +8,13 @@ LOG=/var/log/kenoma-tema.log
 : > "$LOG"
 mkdir -p "$TMP"
 
+# Durante la costruzione non c'e' nessun utente collegato: "logname" fallisce e lo script
+# del tema si ferma subito. Gli facciamo rispondere "root" solo per questa installazione.
+SHIM=$(mktemp -d)
+printf '#!/bin/sh\necho root\n' > "$SHIM/logname"
+chmod +x "$SHIM/logname"
+export PATH="$SHIM:$PATH"
+
 ( cd "$TMP" &&
   git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git gtk &&
   git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git icone ) >>"$LOG" 2>&1
@@ -47,5 +54,5 @@ ln -sfn "$ICOND" /usr/share/icons/Kenoma-Icons-Dark
 for d in /usr/share/icons/*/; do
   [ -f "$d/index.theme" ] && gtk-update-icon-cache -q -f "$d" 2>/dev/null
 done
-rm -rf "$TMP"
+rm -rf "$TMP" "$SHIM"
 exit 0
