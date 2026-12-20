@@ -27,7 +27,9 @@ for riga in "${APPS[@]}"; do
   rm -rf "$dir/.git"
   # file di ingresso: index.html, altrimenti il primo .html nella cartella principale
   entry=""
+  # (Pando tiene la pagina nella cartella web/)
   if [ -f "$dir/index.html" ]; then entry="index.html"
+  elif [ -f "$dir/web/index.html" ]; then entry="web/index.html"
   else entry=$(cd "$dir" && ls -1 *.html 2>/dev/null | head -1); fi
   if [ -z "$entry" ]; then
     echo "ATTENZIONE: $repo non ha un file .html alla radice (commit $commit). Nessun lanciatore creato." | tee -a "$LOG"
