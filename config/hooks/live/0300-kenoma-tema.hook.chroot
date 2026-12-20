@@ -25,7 +25,14 @@ if [ -d "$TMP/gtk" ]; then
     tail -n 25 "$LOG"
     echo "Secondo tentativo con opzioni minime e modalita' diagnostica..."
     ( cd "$TMP/gtk" && bash -x ./install.sh -d /usr/share/themes -t orange ) >>"$LOG" 2>&1 \
-      || { echo "ATTENZIONE: installazione tema GTK non riuscita (secondo tentativo). Ultime righe:"; tail -n 60 "$LOG"; }
+      || {
+        echo "ATTENZIONE: installazione tema GTK non riuscita (secondo tentativo). Ultime righe:"; tail -n 15 "$LOG"
+        echo "Terzo tentativo con un terminale finto (script)..."
+        : > "$LOG.3"
+        ( cd "$TMP/gtk" && script -qefc "bash -x ./install.sh -d /usr/share/themes -t orange -c light -c dark -o solid" /dev/null ) >>"$LOG.3" 2>&1 \
+          && echo "Tema GTK installato al terzo tentativo" \
+          || { echo "ATTENZIONE: terzo tentativo non riuscito. Ultime righe:"; tail -n 40 "$LOG.3"; }
+      }
   fi
 fi
 if [ -d "$TMP/icone" ]; then
