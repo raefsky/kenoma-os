@@ -28,6 +28,17 @@ jobs:
           sudo docker image prune --all --force || true
           df -h /
 
+      - name: Scarica l'immagine di Debian 13 (con nuovi tentativi)
+        run: |
+          for i in 1 2 3 4 5; do
+            if docker pull debian:trixie; then exit 0; fi
+            echo "Tentativo $i non riuscito, riprovo tra 20 secondi"
+            sleep 20
+          done
+          echo "Provo lo specchio di Amazon"
+          docker pull public.ecr.aws/docker/library/debian:trixie
+          docker tag public.ecr.aws/docker/library/debian:trixie debian:trixie
+
       - name: Costruisci l'ISO dentro Debian 13
         run: |
           mkdir -p out
