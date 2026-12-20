@@ -1,0 +1,11 @@
+{
+  "MetricsReportingEnabled": false,
+  "PasswordManagerEnabled": false,
+  "HttpsUpgradesEnabled": true,
+  "SafeBrowsingProtectionLevel": 1,
+  "BrowserSignin": 0,
+  "SyncDisabled": true,
+  "ExtensionInstallForcelist": [
+    "ddkjiahejlhfcafbddmgiahcphecmpfh;https://clients2.google.com/service/update2/crx"
+  ]
+}

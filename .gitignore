@@ -1,0 +1,14 @@
+# file generati dalla costruzione
+/chroot
+/binary
+/cache
+/.build
+/out
+/release
+/*.iso
+/build.log
+/config/binary
+/config/bootstrap
+/config/chroot
+/config/common
+/config/source

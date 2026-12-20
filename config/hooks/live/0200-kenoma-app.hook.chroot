@@ -1,0 +1,50 @@
+#!/bin/bash
+# Scarica le app web di Roby da GitHub (github.com/raefsky) e crea i lanciatori nel menu.
+# Ogni app e' un file HTML che gira nel browser, anche senza connessione.
+export LC_ALL=C.UTF-8
+DEST=/usr/share/kenoma/app
+mkdir -p "$DEST" /usr/share/applications
+LOG=/var/log/kenoma-app.log
+: > "$LOG"
+
+# nome-repository|Nome nel menu|Descrizione|Categorie
+APPS=(
+  "vignetta|Vignetta|Officina del Fumetto, per creare fumetti|Graphics;"
+  "sottovoce|Sottovoce|Mixa voce e musica per i podcast|AudioVideo;Audio;"
+  "Tag-liatelle|Tag-liatelle|Tag e copertine per MP3 e FLAC|AudioVideo;Audio;"
+  "pando-wood-wide-web|Pando|Planner per progetti, idee e scadenze|Office;"
+  "menabo|Menabo|Visualizzatore di immagini in stile camera oscura|Graphics;"
+  "phoenix-neocollage|Phoenix Neocollage|Collage creativo|Graphics;"
+)
+
+for riga in "${APPS[@]}"; do
+  IFS='|' read -r repo nome desc cat <<< "$riga"
+  dir="$DEST/$repo"
+  if ! git clone --depth 1 "https://github.com/raefsky/$repo.git" "$dir" >>"$LOG" 2>&1; then
+    echo "ERRORE clone: $repo" | tee -a "$LOG"; continue
+  fi
+  commit=$(git -C "$dir" rev-parse --short HEAD)
+  rm -rf "$dir/.git"
+  # file di ingresso: index.html, altrimenti il primo .html nella cartella principale
+  entry=""
+  if [ -f "$dir/index.html" ]; then entry="index.html"
+  else entry=$(cd "$dir" && ls -1 *.html 2>/dev/null | head -1); fi
+  if [ -z "$entry" ]; then
+    echo "ATTENZIONE: $repo non ha un file .html alla radice (commit $commit). Nessun lanciatore creato." | tee -a "$LOG"
+    continue
+  fi
+  echo "$repo commit $commit entry $entry" >> "$LOG"
+  cat > "/usr/share/applications/kenoma-app-$repo.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=$nome
+Comment=$desc
+Exec=chromium --app=file://$dir/$entry
+Icon=kenoma-os
+Terminal=false
+Categories=$cat
+StartupWMClass=$repo
+DESK
+done
+cat "$LOG"
+exit 0

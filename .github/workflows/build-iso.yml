@@ -1,0 +1,87 @@
+name: Costruisci Kenoma OS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**'
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - name: Scarica il progetto
+        uses: actions/checkout@v4
+
+      - name: Libera spazio sul runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force || true
+          df -h /
+
+      - name: Costruisci l'ISO dentro Debian 13
+        run: |
+          mkdir -p out
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:trixie bash -c '
+            set -euo pipefail
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends live-build debootstrap git ca-certificates xorriso squashfs-tools dosfstools mtools grub-pc-bin grub-efi-amd64-bin syslinux syslinux-common isolinux xz-utils zstd
+            bash ci/verifica-pacchetti.sh
+            bash build.sh
+          '
+
+      - name: Somme di controllo e dimensione
+        run: |
+          cd out
+          ls -lh
+          sha256sum *.iso > SHA256SUMS
+          cat SHA256SUMS
+          SIZE=$(stat -c %s *.iso)
+          echo "Dimensione ISO: $SIZE byte"
+          mkdir -p ../release
+          cp SHA256SUMS ../release/
+          # GitHub accetta file fino a circa 2 GiB per le release: se serve, dividiamo il file
+          if [ "$SIZE" -gt 2000000000 ]; then
+            split -b 1900M -d --additional-suffix=.part *.iso ../release/kenoma-os-parte-
+            echo "ISO oltre 2 GB: creati i file .part (vedi README per riunirli)"
+          else
+            cp *.iso ../release/
+          fi
+
+      - name: Salva il log della costruzione
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: log-costruzione
+          path: |
+            build.log
+          if-no-files-found: ignore
+
+      - name: Salva l'ISO come artefatto
+        uses: actions/upload-artifact@v4
+        with:
+          name: kenoma-os-iso
+          path: out/
+          retention-days: 7
+
+      - name: Attestazione di provenienza
+        continue-on-error: true
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: 'out/*.iso'
+
+      - name: Pubblica la release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*

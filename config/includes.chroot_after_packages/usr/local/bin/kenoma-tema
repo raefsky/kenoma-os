@@ -1,0 +1,37 @@
+#!/bin/bash
+# Cambia tema chiaro/scuro.  Uso: kenoma-tema [auto|chiaro|scuro|applica]
+#   auto   = chiaro dalle 7 alle 19, scuro la sera e la notte (predefinito)
+#   chiaro / scuro = scelta manuale, resta fissa finche' non torni su "auto"
+CONF="$HOME/.config/kenoma"
+mkdir -p "$CONF"
+case "$1" in
+  auto|chiaro|scuro) echo "$1" > "$CONF/tema" ;;
+esac
+modo=$(cat "$CONF/tema" 2>/dev/null || echo auto)
+if [ "$modo" = "auto" ]; then
+  h=$(date +%H); h=$((10#$h))
+  if [ "$h" -ge 7 ] && [ "$h" -lt 19 ]; then t=chiaro; else t=scuro; fi
+else
+  t="$modo"
+fi
+attuale=$(cat "$CONF/tema-applicato" 2>/dev/null)
+if [ "$attuale" = "$t" ] && [ "$1" != "applica" ]; then exit 0; fi
+
+if [ "$t" = "chiaro" ]; then
+  GTK=Kenoma-Light; ICONE=Kenoma-Icons; SFONDO=/usr/share/kenoma/sfondi/kenoma-chiaro.jpg; SCHEMA=default
+else
+  GTK=Kenoma-Dark; ICONE=Kenoma-Icons-Dark; SFONDO=/usr/share/kenoma/sfondi/kenoma-scuro.jpg; SCHEMA=prefer-dark
+fi
+command -v xfconf-query >/dev/null || exit 0
+xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s "$GTK"
+xfconf-query -c xsettings -p /Net/IconThemeName -n -t string -s "$ICONE"
+xfconf-query -c xfwm4 -p /general/theme -n -t string -s "$GTK"
+gsettings set org.gnome.desktop.interface color-scheme "$SCHEMA" 2>/dev/null
+
+# sfondo su ogni schermo collegato
+for mon in $(xrandr 2>/dev/null | awk '/ connected/{print $1}') 0; do
+  base="/backdrop/screen0/monitor$mon/workspace0"
+  xfconf-query -c xfce4-desktop -p "$base/last-image" -n -t string -s "$SFONDO"
+  xfconf-query -c xfce4-desktop -p "$base/image-style" -n -t int -s 5
+done
+echo "$t" > "$CONF/tema-applicato"

@@ -1,0 +1,67 @@
+#!/bin/bash
+# Impostazioni di sistema: identita' del sistema, servizi, sicurezza, installatore.
+export LC_ALL=C.UTF-8
+
+# --- Identita' ---
+cat > /etc/os-release <<OSR
+PRETTY_NAME="Kenoma OS 0.1"
+NAME="Kenoma OS"
+VERSION_ID="0.1"
+VERSION="0.1 (base Debian 13 trixie)"
+VERSION_CODENAME=trixie
+ID=kenoma
+ID_LIKE=debian
+HOME_URL="https://github.com/raefsky/kenoma-os"
+SUPPORT_URL="https://github.com/raefsky/kenoma-os/issues"
+BUG_REPORT_URL="https://github.com/raefsky/kenoma-os/issues"
+OSR
+echo "Kenoma OS 0.1 \n \l" > /etc/issue
+
+# --- Lingua e tastiera predefinite ---
+sed -i 's/^# *it_IT.UTF-8 UTF-8/it_IT.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen it_IT.UTF-8 >/dev/null 2>&1
+update-locale LANG=it_IT.UTF-8 LC_ALL=it_IT.UTF-8
+cat > /etc/default/keyboard <<KBD
+XKBMODEL="pc105"
+XKBLAYOUT="it"
+XKBVARIANT=""
+XKBOPTIONS=""
+BACKSPACE="guess"
+KBD
+echo "Europe/Rome" > /etc/timezone
+ln -sf /usr/share/zoneinfo/Europe/Rome /etc/localtime
+
+# --- Servizi ---
+systemctl enable NetworkManager lightdm bluetooth fstrim.timer zramswap ufw unattended-upgrades 2>/dev/null || true
+systemctl disable cups-browsed avahi-daemon 2>/dev/null || true
+systemctl --global enable kenoma-tema.timer 2>/dev/null || true
+
+# --- Firewall: blocca tutto in entrata ---
+if [ -f /etc/ufw/ufw.conf ]; then
+  sed -i 's/^ENABLED=.*/ENABLED=yes/' /etc/ufw/ufw.conf
+  sed -i 's/^DEFAULT_INPUT_POLICY=.*/DEFAULT_INPUT_POLICY="DROP"/' /etc/default/ufw
+fi
+
+# --- Installatore Calamares: marchio Kenoma ---
+if [ -f /etc/calamares/settings.conf ]; then
+  if grep -q '^branding:' /etc/calamares/settings.conf; then
+    sed -i 's/^branding:.*/branding: kenoma/' /etc/calamares/settings.conf
+  else
+    echo "branding: kenoma" >> /etc/calamares/settings.conf
+  fi
+fi
+for f in /usr/share/applications/calamares*.desktop; do
+  [ -f "$f" ] || continue
+  sed -i 's/^Name=.*/Name=Installa Kenoma OS/; s/^Name\[it\]=.*/Name[it]=Installa Kenoma OS/; s/^Icon=.*/Icon=kenoma-os/' "$f"
+done
+
+# --- Menu: nasconde alcune voci tecniche ---
+for f in /usr/share/applications/{xfce4-mail-reader,xfce4-web-browser,debian-xterm,debian-uxterm,xterm,uxterm}.desktop; do
+  [ -f "$f" ] && echo "NoDisplay=true" >> "$f"
+done
+
+# --- Permessi degli script ---
+chmod +x /usr/local/bin/kenoma-* 2>/dev/null
+update-desktop-database >/dev/null 2>&1
+gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null
+exit 0

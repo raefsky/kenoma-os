@@ -1,0 +1,46 @@
+#!/bin/bash
+# Installa il tema in stile macOS (WhiteSur, licenza GPL-3.0) con accento arancio,
+# poi crea i nomi fissi Kenoma-Light, Kenoma-Dark, Kenoma-Icons e Kenoma-Icons-Dark.
+# Se qualcosa va storto, si usano i temi di base di Debian.
+export LC_ALL=C.UTF-8
+TMP=/tmp/kenoma-tema
+LOG=/var/log/kenoma-tema.log
+: > "$LOG"
+mkdir -p "$TMP"
+
+( cd "$TMP" &&
+  git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git gtk &&
+  git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git icone ) >>"$LOG" 2>&1
+
+if [ -d "$TMP/gtk" ]; then
+  ( cd "$TMP/gtk" && ./install.sh -d /usr/share/themes -t orange -c Light -c Dark -o solid ) >>"$LOG" 2>&1 \
+    || echo "ATTENZIONE: installazione tema GTK non riuscita" | tee -a "$LOG"
+fi
+if [ -d "$TMP/icone" ]; then
+  ( cd "$TMP/icone" && ./install.sh -d /usr/share/icons -t orange ) >>"$LOG" 2>&1 \
+    || echo "ATTENZIONE: installazione icone non riuscita" | tee -a "$LOG"
+fi
+
+primo() { ls -d "$@" 2>/dev/null | head -1; }
+
+LIGHT=$(primo /usr/share/themes/WhiteSur-Light-orange /usr/share/themes/WhiteSur-Light*)
+DARK=$(primo /usr/share/themes/WhiteSur-Dark-orange /usr/share/themes/WhiteSur-Dark*)
+ICON=$(primo /usr/share/icons/WhiteSur-orange /usr/share/icons/WhiteSur-orange-light /usr/share/icons/WhiteSur)
+ICOND=$(primo /usr/share/icons/WhiteSur-orange-dark /usr/share/icons/WhiteSur-dark)
+
+[ -z "$LIGHT" ] && LIGHT=/usr/share/themes/Adwaita
+[ -z "$DARK" ] && DARK=/usr/share/themes/Adwaita-dark
+[ -z "$ICON" ] && ICON=/usr/share/icons/Adwaita
+[ -z "$ICOND" ] && ICOND="$ICON"
+
+ln -sfn "$LIGHT" /usr/share/themes/Kenoma-Light
+ln -sfn "$DARK"  /usr/share/themes/Kenoma-Dark
+ln -sfn "$ICON"  /usr/share/icons/Kenoma-Icons
+ln -sfn "$ICOND" /usr/share/icons/Kenoma-Icons-Dark
+{ echo "chiaro=$LIGHT"; echo "scuro=$DARK"; echo "icone=$ICON"; echo "icone-scure=$ICOND"; } | tee -a "$LOG"
+
+for d in /usr/share/icons/*/; do
+  [ -f "$d/index.theme" ] && gtk-update-icon-cache -q -f "$d" 2>/dev/null
+done
+rm -rf "$TMP"
+exit 0

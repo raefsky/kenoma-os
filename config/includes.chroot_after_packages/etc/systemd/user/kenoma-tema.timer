@@ -1,0 +1,9 @@
+[Unit]
+Description=Controlla ogni 10 minuti se cambiare tema
+
+[Timer]
+OnStartupSec=2min
+OnUnitActiveSec=10min
+
+[Install]
+WantedBy=timers.target

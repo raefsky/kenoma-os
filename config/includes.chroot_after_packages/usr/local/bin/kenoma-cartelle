@@ -1,0 +1,25 @@
+#!/bin/bash
+# Crea la cartella principale "Attivita'" con le sottocartelle per ogni tipo di lavoro.
+B="$HOME/Attività"
+mkdir -p "$B"/Lavoro/{Didattica,Riunioni,Documenti,Progetti} \
+         "$B"/Podcast/{Registrazioni,Montaggio,Pubblicati} \
+         "$B"/Musica/{Progetti,Tracce,Master} \
+         "$B"/Grafica/{Copertine,Loghi,Immagini} \
+         "$B"/Video "$B"/Scrittura "$B"/Studio "$B"/Archivio
+
+# icona personalizzata per ogni cartella principale (se disponibile)
+ICONE=/usr/share/kenoma/icone-cartelle
+imposta() { [ -f "$ICONE/$2.svg" ] && gio set -t string "$B/$1" metadata::custom-icon "file://$ICONE/$2.svg" 2>/dev/null; }
+imposta Lavoro lavoro
+imposta Podcast podcast
+imposta Musica musica
+imposta Grafica grafica
+imposta Video video
+imposta Scrittura scrittura
+imposta Studio studio
+imposta Archivio archivio
+[ -f "$ICONE/attivita.svg" ] && gio set -t string "$B" metadata::custom-icon "file://$ICONE/attivita.svg" 2>/dev/null
+
+# scorciatoia nella barra laterale di Thunar
+mkdir -p "$HOME/.config/gtk-3.0"
+grep -q "Attività" "$HOME/.config/gtk-3.0/bookmarks" 2>/dev/null || echo "file://$B Attività" >> "$HOME/.config/gtk-3.0/bookmarks"

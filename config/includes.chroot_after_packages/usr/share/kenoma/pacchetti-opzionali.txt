@@ -1,0 +1,11 @@
+# Pacchetti "se disponibili": se uno manca, viene saltato senza fermare la costruzione.
+7zip
+p7zip-full
+hplip-gui
+printer-driver-splix
+mat2
+htop
+nano
+rsync
+bash-completion
+xfce4-taskmanager

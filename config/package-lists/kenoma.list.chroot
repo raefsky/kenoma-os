@@ -1,0 +1,123 @@
+# Pacchetti principali di Kenoma OS (Debian 13 "trixie").
+# Se uno di questi nomi non esiste, la costruzione si ferma subito e te lo dice.
+# Per i pacchetti "se disponibili" vedi config/includes.chroot_after_packages/usr/share/kenoma/pacchetti-opzionali.txt
+
+# --- Sistema e firmware (mini PC AMD Ryzen 5 3500U, Vega 8) ---
+linux-image-amd64
+amd64-microcode
+firmware-amd-graphics
+firmware-realtek
+firmware-iwlwifi
+firmware-atheros
+firmware-mediatek
+firmware-misc-nonfree
+sudo
+locales
+console-setup
+keyboard-configuration
+xdg-user-dirs
+xdg-utils
+curl
+wget
+git
+ca-certificates
+
+# --- Rete, Bluetooth, audio ---
+network-manager
+network-manager-gnome
+bluez
+blueman
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+libspa-0.2-bluetooth
+pavucontrol
+alsa-utils
+
+# --- Grafica e desktop XFCE ---
+xorg
+x11-xserver-utils
+mesa-vulkan-drivers
+mesa-va-drivers
+libgl1-mesa-dri
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-power-manager
+xfce4-notifyd
+xfce4-screenshooter
+xfce4-terminal
+thunar
+thunar-archive-plugin
+thunar-volman
+tumbler
+ristretto
+mousepad
+xarchiver
+unzip
+zip
+gvfs
+gvfs-backends
+gvfs-fuse
+udisks2
+polkitd
+pkexec
+lxpolkit
+plank
+dconf-cli
+dconf-gsettings-backend
+zenity
+librsvg2-common
+libgtk-3-bin
+adwaita-icon-theme
+shared-mime-info
+desktop-file-utils
+fonts-inter
+fonts-noto-core
+fonts-noto-color-emoji
+fonts-dejavu-core
+
+# --- Strumenti per costruire il tema (richiesti dall'hook del tema) ---
+sassc
+libglib2.0-dev-bin
+libxml2-utils
+
+# --- Italiano ---
+hunspell-it
+firefox-esr-l10n-it
+chromium-l10n
+
+# --- Programmi ---
+firefox-esr
+chromium
+audacity
+vlc
+keepassxc
+atril
+ffmpeg
+gparted
+timeshift
+
+# --- Sicurezza ---
+ufw
+gufw
+unattended-upgrades
+apparmor
+apparmor-utils
+apparmor-profiles
+zram-tools
+
+# --- Stampanti e scanner (HP Envy 4527, Samsung Xpress M2022W) ---
+cups
+system-config-printer
+hplip
+sane-utils
+simple-scan
+sane-airscan
+
+# --- Installatore ---
+calamares
+calamares-settings-debian

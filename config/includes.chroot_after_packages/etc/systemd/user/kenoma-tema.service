@@ -1,0 +1,6 @@
+[Unit]
+Description=Applica il tema chiaro o scuro di Kenoma OS
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '[ -n "$DISPLAY" ] && /usr/local/bin/kenoma-tema'

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Installa i pacchetti "se disponibili": quelli che mancano vengono saltati.
+export DEBIAN_FRONTEND=noninteractive
+LOG=/var/log/kenoma-opzionali.log
+: > "$LOG"
+apt-get update -qq || true
+grep -v '^\s*#' /usr/share/kenoma/pacchetti-opzionali.txt | while read -r p; do
+  [ -z "$p" ] && continue
+  if apt-get install -y --no-install-recommends "$p" >/dev/null 2>&1; then
+    echo "installato: $p" >> "$LOG"
+  else
+    echo "SALTATO: $p" >> "$LOG"
+  fi
+done
+cat "$LOG"
+exit 0

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Kenoma sessione
+Exec=/usr/local/bin/kenoma-sessione
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

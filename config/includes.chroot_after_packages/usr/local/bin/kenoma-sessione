@@ -1,0 +1,37 @@
+#!/bin/bash
+# Avvio della sessione di Kenoma OS: al primo accesso prepara le cartelle Attivita',
+# poi applica il tema (chiaro/scuro) e avvia il dock.
+CONF="$HOME/.config/kenoma"
+mkdir -p "$CONF"
+
+# rende disponibili display e bus agli script lanciati da systemd --user
+systemctl --user import-environment DISPLAY XAUTHORITY 2>/dev/null
+
+if [ ! -e "$CONF/primo-avvio-fatto" ]; then
+  echo auto > "$CONF/tema"
+  /usr/local/bin/kenoma-cartelle
+  touch "$CONF/primo-avvio-fatto"
+fi
+
+# nella sessione "live" mette sul desktop il lanciatore per installare
+if grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
+  mkdir -p "$HOME/Desktop"
+  for f in /usr/share/applications/calamares*.desktop; do
+    [ -f "$f" ] && cp "$f" "$HOME/Desktop/" && chmod +x "$HOME/Desktop/$(basename "$f")"
+  done
+fi
+
+/usr/local/bin/kenoma-tema applica
+
+# dock in basso (Plank), con ingrandimento delle icone
+if command -v plank >/dev/null 2>&1; then
+  P=/net/launchpad/plank/docks/dock1
+  if [ ! -e "$CONF/dock-configurato" ]; then
+    dconf write $P/zoom-enabled true 2>/dev/null
+    dconf write $P/zoom-percent 130 2>/dev/null
+    dconf write $P/icon-size 44 2>/dev/null
+    dconf write $P/hide-mode "'window-dodge'" 2>/dev/null
+    touch "$CONF/dock-configurato"
+  fi
+  pgrep -x plank >/dev/null || (plank >/dev/null 2>&1 &)
+fi

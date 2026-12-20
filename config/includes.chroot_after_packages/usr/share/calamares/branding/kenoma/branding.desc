@@ -1,0 +1,28 @@
+---
+componentName: kenoma
+
+strings:
+    productName: Kenoma OS
+    shortProductName: Kenoma
+    version: "0.1"
+    shortVersion: "0.1"
+    versionedName: Kenoma OS 0.1
+    shortVersionedName: Kenoma 0.1
+    bootloaderEntryName: Kenoma OS
+    productUrl: https://github.com/raefsky/kenoma-os
+    supportUrl: https://github.com/raefsky/kenoma-os/issues
+    releaseNotesUrl: https://github.com/raefsky/kenoma-os/releases
+    knownIssuesUrl: https://github.com/raefsky/kenoma-os/issues
+
+images:
+    productLogo: "logo.png"
+    productIcon: "logo.png"
+
+style:
+    sidebarBackground: "#1B1D2A"
+    sidebarText: "#F4F1EC"
+    sidebarTextSelect: "#F7761C"
+    sidebarTextHighlight: "#F7761C"
+
+slideshow: "show.qml"
+slideshowAPI: 2
