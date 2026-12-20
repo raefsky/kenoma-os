@@ -13,12 +13,12 @@ mkdir -p "$TMP"
   git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git icone ) >>"$LOG" 2>&1
 
 if [ -d "$TMP/gtk" ]; then
-  if ! ( cd "$TMP/gtk" && ./install.sh -d /usr/share/themes -t orange -c Light -c Dark -o solid ) >>"$LOG" 2>&1; then
+  if ! ( cd "$TMP/gtk" && ./install.sh -d /usr/share/themes -t orange -c light -c dark -o solid ) >>"$LOG" 2>&1; then
     echo "ATTENZIONE: installazione tema GTK non riuscita (primo tentativo). Ultime righe:"
     tail -n 25 "$LOG"
-    echo "Secondo tentativo con opzioni minime..."
-    ( cd "$TMP/gtk" && ./install.sh -d /usr/share/themes -t orange ) >>"$LOG" 2>&1 \
-      || { echo "ATTENZIONE: installazione tema GTK non riuscita (secondo tentativo). Ultime righe:"; tail -n 25 "$LOG"; }
+    echo "Secondo tentativo con opzioni minime e modalita' diagnostica..."
+    ( cd "$TMP/gtk" && bash -x ./install.sh -d /usr/share/themes -t orange ) >>"$LOG" 2>&1 \
+      || { echo "ATTENZIONE: installazione tema GTK non riuscita (secondo tentativo). Ultime righe:"; tail -n 60 "$LOG"; }
   fi
 fi
 if [ -d "$TMP/icone" ]; then
