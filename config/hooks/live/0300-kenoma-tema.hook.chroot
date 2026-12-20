@@ -1,6 +1,8 @@
 #!/bin/bash
-# Installa il tema in stile macOS (WhiteSur, licenza GPL-3.0) con accento arancio,
-# poi crea i nomi fissi Kenoma-Light, Kenoma-Dark, Kenoma-Icons e Kenoma-Icons-Dark.
+# Tema di Kenoma OS.
+# Finestre e controlli: Arc (pacchetto di Debian, chiaro e scuro). Icone: WhiteSur arancio
+# (GPL-3.0, scaricate in costruzione). Poi crea i nomi fissi Kenoma-Light, Kenoma-Dark,
+# Kenoma-Icons e Kenoma-Icons-Dark, usati dallo script kenoma-tema.
 # Se qualcosa va storto, si usano i temi di base di Debian.
 export LC_ALL=C.UTF-8
 TMP=/tmp/kenoma-tema
@@ -8,33 +10,13 @@ LOG=/var/log/kenoma-tema.log
 : > "$LOG"
 mkdir -p "$TMP"
 
-# Durante la costruzione non c'e' nessun utente collegato: "logname" fallisce e lo script
-# del tema si ferma subito. Gli facciamo rispondere "root" solo per questa installazione.
+# Durante la costruzione non c'e' nessun utente collegato: "logname" fallisce.
 SHIM=$(mktemp -d)
 printf '#!/bin/sh\necho root\n' > "$SHIM/logname"
 chmod +x "$SHIM/logname"
 export PATH="$SHIM:$PATH"
 
-( cd "$TMP" &&
-  git clone --depth 1 https://github.com/vinceliuice/WhiteSur-gtk-theme.git gtk &&
-  git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git icone ) >>"$LOG" 2>&1
-
-if [ -d "$TMP/gtk" ]; then
-  if ! ( cd "$TMP/gtk" && ./install.sh -d /usr/share/themes -t orange -c light -c dark -o solid ) >>"$LOG" 2>&1; then
-    echo "ATTENZIONE: installazione tema GTK non riuscita (primo tentativo). Ultime righe:"
-    tail -n 25 "$LOG"
-    echo "Secondo tentativo con opzioni minime e modalita' diagnostica..."
-    ( cd "$TMP/gtk" && bash -x ./install.sh -d /usr/share/themes -t orange ) >>"$LOG" 2>&1 \
-      || {
-        echo "ATTENZIONE: installazione tema GTK non riuscita (secondo tentativo). Ultime righe:"; tail -n 15 "$LOG"
-        echo "Terzo tentativo con un terminale finto (script)..."
-        : > "$LOG.3"
-        ( cd "$TMP/gtk" && script -qefc "bash -x ./install.sh -d /usr/share/themes -t orange -c light -c dark -o solid" /dev/null ) >>"$LOG.3" 2>&1 \
-          && echo "Tema GTK installato al terzo tentativo" \
-          || { echo "ATTENZIONE: terzo tentativo non riuscito. Ultime righe:"; tail -n 40 "$LOG.3"; }
-      }
-  fi
-fi
+( cd "$TMP" && git clone --depth 1 https://github.com/vinceliuice/WhiteSur-icon-theme.git icone ) >>"$LOG" 2>&1
 if [ -d "$TMP/icone" ]; then
   ( cd "$TMP/icone" && ./install.sh -d /usr/share/icons -t orange ) >>"$LOG" 2>&1 \
     || { echo "ATTENZIONE: installazione icone non riuscita. Ultime righe:"; tail -n 25 "$LOG"; }
@@ -42,14 +24,14 @@ fi
 
 primo() { ls -d "$@" 2>/dev/null | head -1; }
 
-LIGHT=$(primo /usr/share/themes/WhiteSur-Light-orange /usr/share/themes/WhiteSur-Light*)
-DARK=$(primo /usr/share/themes/WhiteSur-Dark-orange /usr/share/themes/WhiteSur-Dark*)
+LIGHT=$(primo /usr/share/themes/Arc /usr/share/themes/Arc-Lighter)
+DARK=$(primo /usr/share/themes/Arc-Dark /usr/share/themes/Arc-Darker)
 ICON=$(primo /usr/share/icons/WhiteSur-orange /usr/share/icons/WhiteSur-orange-light /usr/share/icons/WhiteSur)
 ICOND=$(primo /usr/share/icons/WhiteSur-orange-dark /usr/share/icons/WhiteSur-dark)
 
-[ -z "$LIGHT" ] && LIGHT=/usr/share/themes/Adwaita
-[ -z "$DARK" ] && DARK=/usr/share/themes/Adwaita-dark
-[ -z "$ICON" ] && ICON=/usr/share/icons/Adwaita
+[ -z "$LIGHT" ] && { echo "ATTENZIONE: tema Arc non trovato, uso Adwaita"; LIGHT=/usr/share/themes/Adwaita; }
+[ -z "$DARK" ]  && DARK=/usr/share/themes/Adwaita-dark
+[ -z "$ICON" ]  && ICON=/usr/share/icons/Adwaita
 [ -z "$ICOND" ] && ICOND="$ICON"
 
 ln -sfn "$LIGHT" /usr/share/themes/Kenoma-Light

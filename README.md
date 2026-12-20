@@ -79,4 +79,4 @@ sha256sum -c SHA256SUMS
 
 ## Licenze
 
-Da decidere. Il tema di base (WhiteSur) è GPL-3.0. Poppins (nel logo) è OFL. Il logo di Kenoma OS è di Roby.
+Da decidere. Il tema delle finestre è Arc (GPL-3.0, pacchetto Debian), le icone sono WhiteSur (GPL-3.0). Poppins (nel logo) è OFL. Il logo di Kenoma OS è di Roby.

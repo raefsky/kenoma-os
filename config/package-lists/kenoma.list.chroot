@@ -81,9 +81,7 @@ fonts-noto-color-emoji
 fonts-dejavu-core
 
 # --- Strumenti per costruire il tema (richiesti dall'hook del tema) ---
-sassc
-libglib2.0-dev-bin
-libxml2-utils
+arc-theme
 
 # --- Italiano ---
 hunspell-it
