@@ -12,6 +12,8 @@ firmware-atheros
 firmware-mediatek
 firmware-misc-nonfree
 sudo
+# crea l'utente della sessione live (senza, non si riesce a entrare)
+user-setup
 locales
 console-setup
 keyboard-configuration
