@@ -1,0 +1,62 @@
+# Schermata di avvio di Kenoma OS: fenice, nome e tre puntini.
+Window.SetBackgroundTopColor(0.0039, 0.0863, 0.2314);
+Window.SetBackgroundBottomColor(0.0039, 0.0863, 0.2314);
+
+larghezza = Window.GetWidth();
+altezza = Window.GetHeight();
+
+lato = Math.Int(altezza * 0.42);
+fenice = Sprite(Image("fenice.png").Scale(lato, lato));
+fenice.SetPosition(larghezza / 2 - lato / 2, altezza * 0.16, 10);
+
+img_nome = Image("nome.png");
+h_nome = Math.Int(altezza * 0.055);
+w_nome = Math.Int(img_nome.GetWidth() * h_nome / img_nome.GetHeight());
+nome = Sprite(img_nome.Scale(w_nome, h_nome));
+nome.SetPosition(larghezza / 2 - w_nome / 2, altezza * 0.64, 10);
+
+img_punto = Image("punto.png");
+for (i = 0; i < 3; i++) {
+    punto[i] = Sprite(img_punto);
+    punto[i].SetPosition(larghezza / 2 - 7 + (i - 1) * 34, altezza * 0.76, 10);
+}
+
+passo = 0;
+fun aggiorna() {
+    passo++;
+    acceso = Math.Int(passo / 15) % 3;
+    for (i = 0; i < 3; i++) {
+        if (i == acceso) punto[i].SetOpacity(1);
+        else punto[i].SetOpacity(0.25);
+    }
+}
+Plymouth.SetRefreshFunction(aggiorna);
+
+# Richiesta della password (serve se si sceglie il disco cifrato) e messaggi di sistema
+domanda = Sprite();
+pallini = Sprite();
+avviso = Sprite();
+
+fun centra(sprite, immagine, y) {
+    sprite.SetImage(immagine);
+    sprite.SetPosition(larghezza / 2 - immagine.GetWidth() / 2, y, 20);
+}
+
+fun chiedi_password(testo, numero) {
+    centra(domanda, Image.Text(testo, 1, 1, 1), altezza * 0.82);
+    stelle = "";
+    for (i = 0; i < numero; i++) stelle += "*";
+    centra(pallini, Image.Text(stelle, 1, 1, 1), altezza * 0.86);
+}
+Plymouth.SetDisplayPasswordFunction(chiedi_password);
+
+fun normale() {
+    domanda.SetImage(Image.Text("", 1, 1, 1));
+    pallini.SetImage(Image.Text("", 1, 1, 1));
+}
+Plymouth.SetDisplayNormalFunction(normale);
+
+fun messaggio(testo) {
+    centra(avviso, Image.Text(testo, 1, 1, 1), altezza * 0.92);
+}
+Plymouth.SetMessageFunction(messaggio);

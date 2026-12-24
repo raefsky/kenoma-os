@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Kenoma OS
+Description=Schermata di avvio con la fenice di Kenoma OS
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/kenoma
+ScriptFile=/usr/share/plymouth/themes/kenoma/kenoma.script

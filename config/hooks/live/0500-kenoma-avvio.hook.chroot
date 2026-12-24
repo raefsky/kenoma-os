@@ -1,0 +1,8 @@
+#!/bin/bash
+# Attiva la schermata di avvio di Kenoma OS.
+set -e
+if ! find /usr/lib -path '*plymouth*' -name script.so | grep -q .; then
+  echo "ERRORE: manca il motore 'script' di Plymouth" >&2
+  exit 1
+fi
+plymouth-set-default-theme -R kenoma

@@ -1,0 +1,2 @@
+# Serve a Plymouth per disegnare la schermata fin dai primi secondi
+FRAMEBUFFER=y

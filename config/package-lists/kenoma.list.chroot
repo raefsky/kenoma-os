@@ -137,3 +137,14 @@ sane-airscan
 # --- Installatore ---
 calamares
 calamares-settings-debian
+
+# --- Schermata di avvio ---
+plymouth
+plymouth-themes
+plymouth-label
+
+# --- Gestione programmi e avviso aggiornamenti ---
+synaptic
+packagekit
+package-update-indicator
+gnome-package-updater
