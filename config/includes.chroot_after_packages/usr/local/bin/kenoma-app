@@ -1,0 +1,15 @@
+#!/bin/bash
+# Avvia un'app web di Kenoma da un piccolo server locale (visibile solo a questo computer).
+# Serve alle app che, aperte come semplice file, non caricano caratteri, modelli e motore.
+# Uso: kenoma-app <cartella-app> <porta> [pagina]
+app="$1"; porta="$2"; pagina="${3:-index.html}"
+dir="${KENOMA_APP_DIR:-/usr/share/kenoma/app}/$app"
+url="http://localhost:$porta/$pagina"
+
+pronto() { (exec 3<>"/dev/tcp/127.0.0.1/$porta") 2>/dev/null; }
+
+if ! pronto; then
+  setsid python3 -I -m http.server "$porta" --bind 127.0.0.1 --directory "$dir" >/dev/null 2>&1 &
+  for _ in $(seq 50); do pronto && break; sleep 0.1; done
+fi
+exec ${KENOMA_BROWSER:-chromium} --app="$url"

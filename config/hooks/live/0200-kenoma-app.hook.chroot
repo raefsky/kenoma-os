@@ -40,12 +40,18 @@ for riga in "${APPS[@]}"; do
     continue
   fi
   echo "$repo ${tag:-senza release} commit $commit entry $entry" >> "$LOG"
+  # Alcune app non funzionano aperte come file: partono da un server locale, ognuna sulla sua porta
+  avvio="chromium --app=file://$dir/$entry"
+  case "$repo" in
+    menabo)             avvio="/usr/local/bin/kenoma-app $repo 47811 $entry" ;;
+    phoenix-neocollage) avvio="/usr/local/bin/kenoma-app $repo 47812 $entry" ;;
+  esac
   cat > "/usr/share/applications/kenoma-app-$repo.desktop" <<DESK
 [Desktop Entry]
 Type=Application
 Name=$nome
 Comment=$desc
-Exec=chromium --app=file://$dir/$entry
+Exec=$avvio
 Icon=kenoma-app-$repo
 Terminal=false
 Categories=$cat
