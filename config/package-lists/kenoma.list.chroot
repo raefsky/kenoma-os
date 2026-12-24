@@ -101,6 +101,22 @@ ffmpeg
 gparted
 timeshift
 
+# --- Audio e video ---
+pipewire-jack
+
+# --- Lavoro, backup, disco ---
+python3
+deja-dup
+smartmontools
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+fonts-liberation
+
+# --- Smart card, CIE, SPID, firma digitale ---
+pcscd
+opensc
+libccid
+
 # --- Sicurezza ---
 ufw
 gufw

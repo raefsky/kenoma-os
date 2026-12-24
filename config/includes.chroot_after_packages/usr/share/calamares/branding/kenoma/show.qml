@@ -17,7 +17,7 @@ Presentation {
         Rectangle { anchors.fill: parent; color: "#1B1D2A" }
         Text {
             anchors.centerIn: parent
-            text: "Le tue cartelle Attività ti aspettano:\nLavoro, Podcast, Musica, Grafica e altro."
+            text: "La tua Fucina ti aspetta:\nPodcast, Musica, Scuola, Progetti e App."
             horizontalAlignment: Text.AlignHCenter
             color: "#F4F1EC"
             font.pixelSize: 22

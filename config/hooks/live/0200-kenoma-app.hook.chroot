@@ -15,12 +15,16 @@ APPS=(
   "pando-wood-wide-web|Pando|Planner per progetti, idee e scadenze|Office;"
   "menabo|Menabo|Visualizzatore di immagini in stile camera oscura|Graphics;"
   "phoenix-neocollage|Phoenix Neocollage|Collage creativo|Graphics;"
+  "calendario|Calendario d'Autore|Calendari fotografici da stampare|Graphics;Office;"
 )
 
 for riga in "${APPS[@]}"; do
   IFS='|' read -r repo nome desc cat <<< "$riga"
   dir="$DEST/$repo"
-  if ! git clone --depth 1 "https://github.com/raefsky/$repo.git" "$dir" >>"$LOG" 2>&1; then
+  url="https://github.com/raefsky/$repo.git"
+  # ultima release (tag con il numero di versione piu' alto); senza tag, il ramo principale
+  tag=$(git ls-remote --tags --refs --sort=-v:refname "$url" 'v*' 2>>"$LOG" | head -1 | sed 's#.*refs/tags/##')
+  if ! git clone --depth 1 ${tag:+--branch "$tag"} "$url" "$dir" >>"$LOG" 2>&1; then
     echo "ERRORE clone: $repo" | tee -a "$LOG"; continue
   fi
   commit=$(git -C "$dir" rev-parse --short HEAD)
@@ -35,14 +39,14 @@ for riga in "${APPS[@]}"; do
     echo "ATTENZIONE: $repo non ha un file .html alla radice (commit $commit). Nessun lanciatore creato." | tee -a "$LOG"
     continue
   fi
-  echo "$repo commit $commit entry $entry" >> "$LOG"
+  echo "$repo ${tag:-senza release} commit $commit entry $entry" >> "$LOG"
   cat > "/usr/share/applications/kenoma-app-$repo.desktop" <<DESK
 [Desktop Entry]
 Type=Application
 Name=$nome
 Comment=$desc
 Exec=chromium --app=file://$dir/$entry
-Icon=kenoma-os
+Icon=kenoma-app-$repo
 Terminal=false
 Categories=$cat
 StartupWMClass=$repo

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Kenoma Setup
-Comment=Tema, stampanti, Flatpak e informazioni hardware
+Comment=Programmi, tema, stampanti, Flatpak e informazioni hardware
 Exec=/usr/local/bin/kenoma-setup
-Icon=kenoma-os
+Icon=kenoma-setup
 Terminal=false
 Categories=Settings;System;

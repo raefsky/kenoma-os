@@ -1,25 +1,21 @@
 #!/bin/bash
-# Crea la cartella principale "Attivita'" con le sottocartelle per ogni tipo di lavoro.
-B="$HOME/Attività"
-mkdir -p "$B"/Lavoro/{Didattica,Riunioni,Documenti,Progetti} \
-         "$B"/Podcast/{Registrazioni,Montaggio,Pubblicati} \
+# Crea la cartella principale "Fucina" con le sottocartelle di lavoro.
+B="$HOME/Fucina"
+mkdir -p "$B"/Podcast/{Registrazioni,Montaggio,Pubblicati} \
          "$B"/Musica/{Progetti,Tracce,Master} \
-         "$B"/Grafica/{Copertine,Loghi,Immagini} \
-         "$B"/Video "$B"/Scrittura "$B"/Studio "$B"/Archivio
+         "$B"/Scuola/{Didattica,Riunioni,Documenti} \
+         "$B"/Progetti "$B"/App
 
-# icona personalizzata per ogni cartella principale (se disponibile)
+# icona colorata per ogni cartella
 ICONE=/usr/share/kenoma/icone-cartelle
-imposta() { [ -f "$ICONE/$2.svg" ] && gio set -t string "$B/$1" metadata::custom-icon "file://$ICONE/$2.svg" 2>/dev/null; }
-imposta Lavoro lavoro
-imposta Podcast podcast
-imposta Musica musica
-imposta Grafica grafica
-imposta Video video
-imposta Scrittura scrittura
-imposta Studio studio
-imposta Archivio archivio
-[ -f "$ICONE/attivita.svg" ] && gio set -t string "$B" metadata::custom-icon "file://$ICONE/attivita.svg" 2>/dev/null
+imposta() { [ -f "$ICONE/$2.svg" ] && gio set -t string "$1" metadata::custom-icon "file://$ICONE/$2.svg" 2>/dev/null; }
+imposta "$B" fucina
+imposta "$B/Podcast" podcast
+imposta "$B/Musica" musica
+imposta "$B/Scuola" scuola
+imposta "$B/Progetti" progetti
+imposta "$B/App" app
 
 # scorciatoia nella barra laterale di Thunar
 mkdir -p "$HOME/.config/gtk-3.0"
-grep -q "Attività" "$HOME/.config/gtk-3.0/bookmarks" 2>/dev/null || echo "file://$B Attività" >> "$HOME/.config/gtk-3.0/bookmarks"
+grep -q "Fucina" "$HOME/.config/gtk-3.0/bookmarks" 2>/dev/null || echo "file://$B Fucina" >> "$HOME/.config/gtk-3.0/bookmarks"

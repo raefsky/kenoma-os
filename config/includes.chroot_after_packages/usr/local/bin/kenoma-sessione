@@ -1,5 +1,5 @@
 #!/bin/bash
-# Avvio della sessione di Kenoma OS: al primo accesso prepara le cartelle Attivita',
+# Avvio della sessione di Kenoma OS: al primo accesso prepara le cartella Fucina,
 # poi applica il tema (chiaro/scuro) e avvia il dock.
 CONF="$HOME/.config/kenoma"
 mkdir -p "$CONF"

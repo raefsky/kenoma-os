@@ -34,7 +34,7 @@ Il primo passo del workflow controlla che ogni pacchetto esista in Debian 13 e t
 
 - **Lingua e tastiera:** italiano, fuso orario Europe/Rome.
 - **Installatore:** Calamares. Ingresso con password. Accesso automatico spuntabile; cifratura del disco proposta.
-- **Cartella Attività:** creata al primo accesso con Lavoro (Didattica, Riunioni, Documenti, Progetti), Podcast, Musica, Grafica, Video, Scrittura, Studio, Archivio. Ogni cartella ha la sua icona.
+- **Cartella Fucina:** creata al primo accesso con Podcast, Musica, Scuola, Progetti e App, ciascuna con il suo colore.
 - **Tema:** chiaro dalle 7 alle 19, scuro di sera. Si cambia con `kenoma-tema chiaro|scuro|auto` o da Kenoma Setup.
 - **Programmi:** Firefox ESR, Chromium, Audacity, VLC, KeePassXC, Atril, Timeshift, GParted.
 - **Non inclusi (si installano dopo):** VeraCrypt, OnlyOffice, kDrive. Flatpak è facoltativo, da Kenoma Setup.
@@ -53,7 +53,7 @@ Stampante Samsung Xpress M2022W (driver Samsung Unified Linux Driver da installa
 - [ ] Wi-Fi e Bluetooth funzionano (altrimenti: Kenoma Setup, "Hardware", e manda il file)
 - [ ] L'installatore parte e porta a termine l'installazione
 - [ ] Dock, barra in alto e tema chiaro e scuro
-- [ ] Le cartelle Attività con le icone
+- [ ] La cartella Fucina con le icone
 - [ ] Le sei app di Roby si aprono dal menu
 - [ ] Firefox e Chromium con uBlock Origin
 - [ ] Stampa e scansione con HP Envy 4527
