@@ -46,7 +46,7 @@ jobs:
             set -euo pipefail
             export DEBIAN_FRONTEND=noninteractive
             apt-get update
-            apt-get install -y --no-install-recommends live-build debootstrap git ca-certificates xorriso squashfs-tools dosfstools mtools grub-pc-bin grub-efi-amd64-bin syslinux syslinux-common isolinux xz-utils zstd
+            apt-get install -y --no-install-recommends live-build debootstrap git curl ca-certificates xorriso squashfs-tools dosfstools mtools grub-pc-bin grub-efi-amd64-bin syslinux syslinux-common isolinux xz-utils zstd
             bash ci/verifica-pacchetti.sh
             bash build.sh
           '
