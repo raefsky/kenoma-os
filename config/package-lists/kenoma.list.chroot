@@ -137,6 +137,28 @@ sane-airscan
 # --- Installatore ---
 calamares
 calamares-settings-debian
+# strumenti che l'installatore usa (l'elenco non scarica i "consigliati": vanno scritti qui)
+dosfstools
+mtools
+squashfs-tools
+rsync
+efibootmgr
+grub-efi-amd64
+grub-efi-amd64-signed
+shim-signed
+cryptsetup
+cryptsetup-initramfs
+
+# --- Wi-Fi, audio, dischi e stampanti: anche questi sono solo "consigliati" ---
+wpasupplicant
+wireless-regdb
+alsa-ucm-conf
+rtkit
+ntfs-3g
+exfatprogs
+avahi-daemon
+cups-pk-helper
+system-config-printer-udev
 
 # --- Schermata di avvio ---
 plymouth

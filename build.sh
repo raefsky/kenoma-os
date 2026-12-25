@@ -10,6 +10,7 @@ rm -rf config/includes.chroot_after_packages/usr/share/kenoma/deb
 bash ci/pacchetti.sh config/includes.chroot_after_packages/usr/share/kenoma/deb
 lb config
 lb build 2>&1 | tee build.log
+bash ci/verifica-iso.sh
 mkdir -p out
 for f in ./*.iso; do
   mv "$f" "out/kenoma-os-${VERSION}-amd64.iso"
