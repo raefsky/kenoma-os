@@ -1,0 +1,51 @@
+name: Pubblica gli aggiornamenti
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 4 * * *'   # ogni mattina controlla se ci sono nuove release delle app
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: aggiornamenti
+  cancel-in-progress: false
+
+jobs:
+  repository:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: https://raefsky.github.io/kenoma-os/
+    env:
+      CHIAVE: ${{ secrets.KENOMA_CHIAVE }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controlla la chiave
+        run: |
+          if [ -z "$CHIAVE" ]; then
+            echo "::warning::Manca il segreto KENOMA_CHIAVE: gli aggiornamenti non vengono pubblicati."
+          fi
+
+      - name: Prepara il repository firmato
+        if: env.CHIAVE != ''
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq apt-utils dpkg-dev
+          printf '%s\n' "$CHIAVE" | gpg --batch --import
+          bash ci/repository.sh "$RUNNER_TEMP/repo"
+
+      - name: Carica il sito
+        if: env.CHIAVE != ''
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/repo
+
+      - name: Pubblica
+        if: env.CHIAVE != ''
+        uses: actions/deploy-pages@v4

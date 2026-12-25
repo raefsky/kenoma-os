@@ -12,3 +12,4 @@
 /config/chroot
 /config/common
 /config/source
+/config/includes.chroot_after_packages/usr/share/kenoma/deb/

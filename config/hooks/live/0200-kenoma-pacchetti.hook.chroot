@@ -1,0 +1,7 @@
+#!/bin/bash
+# Installa i pacchetti di Kenoma (preparati da ci/pacchetti.sh), così in seguito si aggiornano con apt.
+set -e
+export LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive
+cartella=/usr/share/kenoma/deb
+apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confnew "$cartella"/*.deb
+rm -rf "$cartella"

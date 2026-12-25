@@ -1,0 +1,4 @@
+Types: deb
+URIs: https://raefsky.github.io/kenoma-os/
+Suites: ./
+Signed-By: /usr/share/keyrings/kenoma.gpg
