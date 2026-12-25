@@ -36,7 +36,7 @@ CTL
 
 # --- 1. Kenoma: programmi propri, temi, icone, schermata di avvio, indirizzo degli aggiornamenti ---
 B="$LAVORO/base"
-for p in usr/local/bin usr/share/kenoma usr/share/applications usr/share/icons usr/share/plymouth usr/share/keyrings \
+for p in usr/local/bin usr/local/share/applications usr/share/kenoma usr/share/applications usr/share/icons usr/share/plymouth usr/share/keyrings \
          etc/xdg/autostart etc/systemd/user etc/chromium/policies etc/apt/sources.list.d; do
   mkdir -p "$B/$(dirname "$p")"
   cp -a "config/includes.chroot_after_packages/$p" "$B/$p"

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Avvia Pando in una finestra propria, con la sua icona, invece che in una scheda del browser.
+export BROWSER='/usr/local/bin/kenoma-finestra pando %s &'
+exec /usr/bin/pando "$@"

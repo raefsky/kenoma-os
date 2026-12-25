@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Pando
+GenericName=Quaderno di campo
+GenericName[en]=Field notebook
+Comment=Un quaderno di campo per i tuoi progetti
+Comment[en]=A field notebook for your projects
+Exec=/usr/local/bin/kenoma-pando
+Icon=pando
+Terminal=false
+StartupNotify=false
+Categories=Office;ProjectManagement;
+Keywords=progetti;scadenze;idee;note;bosco;projects;
+StartupWMClass=pando
