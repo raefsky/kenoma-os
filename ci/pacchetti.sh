@@ -47,10 +47,15 @@ cat > "$B/DEBIAN/postinst" <<'PI'
 #!/bin/sh
 set -e
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null || true
+# il negozio Flathub per le app Flatpak (serve la rete; se manca, si riprova al prossimo aggiornamento)
+if [ "$1" = configure ] && command -v flatpak >/dev/null; then
+  timeout 60 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || \
+    echo "Kenoma: Flathub non aggiunto, controlla la rete" >&2
+fi
 # dopo un aggiornamento (non durante la costruzione dell'ISO) rinnova la schermata di avvio
 if [ "$1" = configure ] && [ -n "$2" ] && command -v update-initramfs >/dev/null; then update-initramfs -u || true; fi
 PI
-impacchetta "$B" kenoma-base "1.$DATA_KENOMA" "$DATA_KENOMA" "python3" "Kenoma OS, programmi e aspetto di base"
+impacchetta "$B" kenoma-base "1.$DATA_KENOMA" "$DATA_KENOMA" "python3, gdebi, flatpak, xdg-desktop-portal-gtk" "Kenoma OS, programmi e aspetto di base"
 
 # --- 2. Le app web di Roby, dall'ultima release di ciascuna ---
 W="$LAVORO/web"
@@ -73,8 +78,7 @@ for riga in \
   t=$(git -C "$dir" log -1 --format=%ct); [ "$t" -gt "$DATA_WEB" ] && DATA_WEB=$t
   rm -rf "$dir/.git" "$dir/.github"
   [ -f "$dir/index.html" ] || { echo "ERRORE: $repo senza index.html" >&2; exit 1; }
-  if [ -n "$porta" ]; then avvio="/usr/bin/kenoma-app $repo $porta index.html"
-  else avvio="chromium --app=file:///usr/share/kenoma/app/$repo/index.html"; fi
+  avvio="/usr/bin/kenoma-app $repo ${porta:-file} index.html"
   cat > "$W/usr/share/applications/kenoma-app-$repo.desktop" <<DESK
 [Desktop Entry]
 Type=Application

@@ -148,3 +148,8 @@ synaptic
 packagekit
 package-update-indicator
 gnome-package-updater
+
+# --- Installare file .deb con un doppio clic, e app Flatpak da Flathub ---
+gdebi
+flatpak
+xdg-desktop-portal-gtk

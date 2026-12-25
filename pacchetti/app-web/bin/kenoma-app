@@ -1,15 +1,23 @@
 #!/bin/bash
-# Avvia un'app web di Kenoma da un piccolo server locale (visibile solo a questo computer).
-# Serve alle app che, aperte come semplice file, non caricano caratteri, modelli e motore.
-# Uso: kenoma-app <cartella-app> <porta> [pagina]
+# Avvia un'app web di Kenoma in una finestra propria, con il suo nome e la sua icona.
+# Uso: kenoma-app <cartella-app> <porta | file> [pagina]
+# Con una porta l'app parte da un piccolo server locale (visibile solo a questo computer):
+# serve a quelle che, aperte come semplice file, non caricano caratteri, modelli e motore.
 app="$1"; porta="$2"; pagina="${3:-index.html}"
 dir="${KENOMA_APP_DIR:-/usr/share/kenoma/app}/$app"
-url="http://localhost:$porta/$pagina"
+# Un profilo Chromium per ogni app: senza, le finestre si presentano al sistema come Chromium.
+profilo="${XDG_CONFIG_HOME:-$HOME/.config}/kenoma-app/$app"
 
-pronto() { (exec 3<>"/dev/tcp/127.0.0.1/$porta") 2>/dev/null; }
-
-if ! pronto; then
-  setsid python3 -I -m http.server "$porta" --bind 127.0.0.1 --directory "$dir" >/dev/null 2>&1 &
-  for _ in $(seq 50); do pronto && break; sleep 0.1; done
+if [ "$porta" = file ]; then
+  url="file://$dir/$pagina"
+else
+  url="http://localhost:$porta/$pagina"
+  pronto() { (exec 3<>"/dev/tcp/127.0.0.1/$porta") 2>/dev/null; }
+  if ! pronto; then
+    setsid python3 -I -m http.server "$porta" --bind 127.0.0.1 --directory "$dir" >/dev/null 2>&1 &
+    for _ in $(seq 50); do pronto && break; sleep 0.1; done
+  fi
 fi
-exec ${KENOMA_BROWSER:-chromium} --app="$url"
+mkdir -p "$profilo"
+exec ${KENOMA_BROWSER:-chromium} --user-data-dir="$profilo" --class="$app" \
+  --no-first-run --no-default-browser-check --app="$url"
