@@ -6,7 +6,7 @@ export LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive
 url=https://repo.protonvpn.com/debian/dists/stable/main/binary-all/protonvpn-stable-release_1.0.10_all.deb
 impronta=c8a9fffb4ebdd63db08ce7f11c9b0ac394064ae6a210feb9ab63a0f7d8d060a7
 f=/tmp/protonvpn-release.deb
-python3 -c 'import sys,urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])' "$url" "$f"
+wget -nv -O "$f" "$url"
 echo "$impronta  $f" | sha256sum -c -
 dpkg -i "$f"
 rm -f "$f"
