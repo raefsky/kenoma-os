@@ -14,6 +14,7 @@ while true; do
           "Ardour" "da Debian" \
           "Kdenlive" "da Debian" \
           "OBS Studio" "da Debian" \
+          "Paperwork" "da Debian: archivio dei documenti con riconoscimento del testo" \
           "OnlyOffice" "dal repository ufficiale" \
           "Visual Studio Code" "dal repository ufficiale" \
           "VeraCrypt" "apre il sito ufficiale" \
@@ -26,6 +27,7 @@ while true; do
         Ardour) xfce4-terminal --title="Ardour" --hold -x pkexec bash -c 'apt-get update && apt-get install -y ardour && echo FATTO' ;;
         Kdenlive) xfce4-terminal --title="Kdenlive" --hold -x pkexec bash -c 'apt-get update && apt-get install -y kdenlive breeze-icon-theme frei0r-plugins mediainfo && echo FATTO' ;;
         "OBS Studio") xfce4-terminal --title="OBS Studio" --hold -x pkexec bash -c 'apt-get update && apt-get install -y obs-studio obs-plugins && echo FATTO' ;;
+        Paperwork) xfce4-terminal --title="Paperwork" --hold -x pkexec bash -c 'apt-get update && apt-get install -y --install-recommends paperwork-gtk paperwork-gtk-l10n-en tesseract-ocr-ita tesseract-ocr-eng aspell-it sane-airscan && echo FATTO' ;;
         OnlyOffice) xfce4-terminal --title="OnlyOffice" --hold -x pkexec bash -c 'set -e; k=/usr/share/keyrings/onlyoffice.asc; curl -fsSL https://download.onlyoffice.com/GPG-KEY-ONLYOFFICE -o $k; echo "deb [arch=amd64 signed-by=$k] https://download.onlyoffice.com/repo/debian squeeze main" > /etc/apt/sources.list.d/onlyoffice.list; apt-get update; apt-get install -y onlyoffice-desktopeditors; echo FATTO' ;;
         "Visual Studio Code") xfce4-terminal --title="Visual Studio Code" --hold -x pkexec bash -c 'set -e; k=/usr/share/keyrings/microsoft.asc; curl -fsSL https://packages.microsoft.com/keys/microsoft.asc -o $k; echo "deb [arch=amd64 signed-by=$k] https://packages.microsoft.com/repos/code stable main" > /etc/apt/sources.list.d/vscode.list; apt-get update; apt-get install -y code; echo FATTO' ;;
         VeraCrypt) xdg-open https://veracrypt.io ;;
