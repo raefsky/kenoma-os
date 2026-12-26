@@ -45,7 +45,7 @@ Il primo passo del workflow controlla che ogni pacchetto esista in Debian 13 e t
 ## Hardware di riferimento
 
 Bosgame E2 Neo: Ryzen 5 3500U (Vega 8), 16 GB RAM, SSD 256 GB, un monitor HP 24fw Full HD.
-Stampante Samsung Xpress M2022 (driver SpliX incluso, da provare), HP Envy 4527 (HPLIP e SANE).
+Stampante Samsung Xpress M2022 (da provare con il profilo ML-2160 di SpliX, altrimenti driver Samsung dal sito HP), HP Envy 4527 (HPLIP e SANE).
 
 ## Lista di prova per il primo avvio
 

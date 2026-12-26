@@ -39,7 +39,7 @@ while true; do
       t=$(zenity --list --radiolist --title="Tema" --column="" --column="Scelta" \
           TRUE "auto" FALSE "chiaro" FALSE "scuro" 2>/dev/null) && kenoma-tema "$t" applica ;;
     Stampanti)
-      zenity --info --width=520 --title="Stampanti e scanner" --text="Si aprirà la finestra delle stampanti.\n\nHP Envy 4527: usa il pulsante Aggiungi, oppure il programma HP Device Manager (hp-setup) se presente.\n\nSamsung Xpress M2022: collegala con il cavo USB, premi Aggiungi e usa il driver già incluso (SpliX). Se le pagine escono vuote, serve il driver ufficiale Samsung dal sito HP (voce Programmi, Driver Samsung)." 2>/dev/null
+      zenity --info --width=520 --title="Stampanti e scanner" --text="Si aprirà la finestra delle stampanti.\n\nHP Envy 4527: usa il pulsante Aggiungi, oppure il programma HP Device Manager (hp-setup) se presente.\n\nSamsung Xpress M2022: collegala con il cavo USB, premi Aggiungi. Nel driver incluso (SpliX) non c'è il suo nome: prova il profilo Samsung ML-2160. Se la stampa di prova non esce bene, serve il driver ufficiale Samsung dal sito HP (voce Programmi, Driver Samsung)." 2>/dev/null
       (system-config-printer &) ; (command -v hp-setup >/dev/null && hp-setup &) ;;
     Hardware)
       f="$HOME/kenoma-hardware.txt"
