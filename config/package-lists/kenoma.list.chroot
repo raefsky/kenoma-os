@@ -179,11 +179,6 @@ xdg-desktop-portal-gtk
 # --- Blocco schermo ---
 xfce4-screensaver
 
-# --- Portachiavi delle password (serve a Proton VPN) e icona nella barra ---
-gnome-keyring
-libpam-gnome-keyring
-gir1.2-ayatanaappindicator3-0.1
-
 # --- Componenti mancanti nella 0.1 ---
 at-spi2-core
 netbase
