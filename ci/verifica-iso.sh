@@ -15,11 +15,11 @@ done
 if [ "$mancanti" -gt 0 ]; then echo "ERRORE: nell'ISO mancano $mancanti strumenti indispensabili" >&2; exit 1; fi
 
 # Contenuto della 1.0
-for f in usr/bin/protonvpn-app usr/bin/xfce4-screensaver usr/bin/gnome-keyring-daemon usr/local/bin/kenoma-nome etc/apt/apt.conf.d/99kenoma-nome; do
+for f in usr/bin/xfce4-screensaver usr/local/bin/kenoma-nome etc/apt/apt.conf.d/99kenoma-nome; do
   if grep -qx "squashfs-root/$f" "$elenco"; then echo "ok      $f"
   else echo "MANCA   $f"; mancanti=$((mancanti+1)); fi
 done
-for f in usr/bin/flatpak usr/bin/riseup-vpn; do
+for f in usr/bin/flatpak usr/bin/riseup-vpn usr/bin/protonvpn-app usr/bin/gnome-keyring-daemon; do
   if grep -qx "squashfs-root/$f" "$elenco"; then echo "DA TOGLIERE $f"; mancanti=$((mancanti+1))
   else echo "tolto   $f"; fi
 done
