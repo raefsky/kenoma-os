@@ -37,7 +37,7 @@ Il primo passo del workflow controlla che ogni pacchetto esista in Debian 13 e t
 - **Cartella Fucina:** creata al primo accesso con Podcast, Musica, Scuola, Progetti e App, ciascuna con il suo colore.
 - **Tema:** chiaro dalle 7 alle 19, scuro di sera. Si cambia con `kenoma-tema chiaro|scuro|auto` o da Kenoma Setup.
 - **Programmi:** Firefox ESR, Chromium, Audacity, VLC, KeePassXC, Atril, Timeshift, GParted.
-- **Non inclusi (si installano dopo):** VeraCrypt, OnlyOffice, kDrive. Flatpak è facoltativo, da Kenoma Setup.
+- **Non inclusi (si installano dopo):** VeraCrypt, OnlyOffice, kDrive. Flatpak con Flathub è già pronto; RiseupVPN è inclusa.
 - **App di Roby:** Calendario d'Autore e Pando (pacchetti .deb delle loro release), vignetta, sottovoce, Tag-liatelle, menabo e phoenix-neocollage (pacchetto kenoma-app-web).
 - **Aggiornamenti:** repository apt firmato su GitHub Pages (workflow "Pubblica gli aggiornamenti", ogni giorno e a ogni modifica). Serve il segreto `KENOMA_CHIAVE` e Pages impostato su "GitHub Actions".
 - **Sicurezza:** firewall attivo, aggiornamenti di sicurezza automatici, AppArmor, impostazioni di kernel più sicure, criteri per Firefox e Chromium, zram al posto di un grande swap.
@@ -45,7 +45,7 @@ Il primo passo del workflow controlla che ogni pacchetto esista in Debian 13 e t
 ## Hardware di riferimento
 
 Bosgame E2 Neo: Ryzen 5 3500U (Vega 8), 16 GB RAM, SSD 256 GB, un monitor HP 24fw Full HD.
-Stampante Samsung Xpress M2022W (driver Samsung Unified Linux Driver da installare dopo), HP Envy 4527 (HPLIP e SANE).
+Stampante Samsung Xpress M2022 (driver SpliX incluso, da provare), HP Envy 4527 (HPLIP e SANE).
 
 ## Lista di prova per il primo avvio
 
@@ -58,7 +58,8 @@ Stampante Samsung Xpress M2022W (driver Samsung Unified Linux Driver da installa
 - [ ] Le sei app di Roby si aprono dal menu
 - [ ] Firefox e Chromium con uBlock Origin
 - [ ] Stampa e scansione con HP Envy 4527
-- [ ] Stampante Samsung (dopo il driver)
+- [ ] Stampante Samsung
+- [ ] RiseupVPN: si collega e l'icona compare nella barra
 - [ ] Secure Boot (se attivo nel BIOS)
 
 ## Da fare nelle prossime versioni

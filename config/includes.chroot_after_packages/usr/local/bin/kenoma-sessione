@@ -17,7 +17,11 @@ fi
 if grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
   mkdir -p "$HOME/Desktop"
   for f in /usr/share/applications/calamares*.desktop; do
-    [ -f "$f" ] && cp "$f" "$HOME/Desktop/" && chmod +x "$HOME/Desktop/$(basename "$f")"
+    [ -f "$f" ] || continue
+    d="$HOME/Desktop/$(basename "$f")"
+    cp "$f" "$d" && chmod +x "$d"
+    # XFCE considera sicuro il lanciatore se conosce la sua impronta (evita l'avviso al primo clic)
+    gio set -t string "$d" metadata::xfce-exe-checksum "$(sha256sum "$d" | cut -d' ' -f1)" 2>/dev/null
   done
 fi
 

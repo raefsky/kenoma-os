@@ -6,7 +6,6 @@ while true; do
     "Programmi" "Software aggiuntivo: OnlyOffice, VS Code e altri" \
     "Tema" "Scegli tema chiaro, scuro o automatico" \
     "Stampanti" "Aggiungi stampante e scanner (HP e Samsung)" \
-    "Flatpak" "Attiva Flatpak e Flathub (facoltativo)" \
     "Hardware" "Salva le informazioni hardware in un file" \
     "Esci" "Chiudi" 2>/dev/null) || exit 0
   case "$scelta" in
@@ -40,11 +39,8 @@ while true; do
       t=$(zenity --list --radiolist --title="Tema" --column="" --column="Scelta" \
           TRUE "auto" FALSE "chiaro" FALSE "scuro" 2>/dev/null) && kenoma-tema "$t" applica ;;
     Stampanti)
-      zenity --info --width=520 --title="Stampanti e scanner" --text="Si aprirà la finestra delle stampanti.\n\nHP Envy 4527: usa il pulsante Aggiungi, oppure il programma HP Device Manager (hp-setup) se presente.\n\nSamsung Xpress M2022W: serve il driver ufficiale Samsung Unified Linux Driver, che ora si scarica dal sito HP. Cerca il modello sul sito di supporto HP." 2>/dev/null
-      (system-config-printer &) ; (command -v hp-setup >/dev/null && hp-setup &) ; xdg-open "https://support.hp.com" ;;
-    Flatpak)
-      zenity --question --title="Flatpak" --text="Flatpak è un modo facoltativo per installare altri programmi. Le app Flatpak hanno permessi propri: controllali con Flatseal. Procedere?" 2>/dev/null && \
-      xfce4-terminal --title="Kenoma Setup" --hold -x pkexec bash -c 'apt-get update && apt-get install -y flatpak && flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && echo FATTO: riavvia per vedere le app Flatpak nel menu' ;;
+      zenity --info --width=520 --title="Stampanti e scanner" --text="Si aprirà la finestra delle stampanti.\n\nHP Envy 4527: usa il pulsante Aggiungi, oppure il programma HP Device Manager (hp-setup) se presente.\n\nSamsung Xpress M2022: collegala con il cavo USB, premi Aggiungi e usa il driver già incluso (SpliX). Se le pagine escono vuote, serve il driver ufficiale Samsung dal sito HP (voce Programmi, Driver Samsung)." 2>/dev/null
+      (system-config-printer &) ; (command -v hp-setup >/dev/null && hp-setup &) ;;
     Hardware)
       f="$HOME/kenoma-hardware.txt"
       { echo "== Kenoma OS $(cat /etc/os-release | grep VERSION_ID)"; echo "== Kernel"; uname -a; echo "== PCI"; lspci -nnk 2>/dev/null; echo "== USB"; lsusb 2>/dev/null; echo "== Schermi"; xrandr 2>/dev/null; echo "== Firmware mancanti"; dmesg 2>/dev/null | grep -i firmware; } > "$f" 2>&1

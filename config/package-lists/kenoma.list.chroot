@@ -126,13 +126,16 @@ apparmor-utils
 apparmor-profiles
 zram-tools
 
-# --- Stampanti e scanner (HP Envy 4527, Samsung Xpress M2022W) ---
+# --- Stampanti e scanner (HP Envy 4527, Samsung Xpress M2022) ---
 cups
 system-config-printer
 hplip
 sane-utils
 simple-scan
 sane-airscan
+
+# --- VPN gratuita (facoltativa: si toglie con "sudo apt remove riseup-vpn") ---
+riseup-vpn
 
 # --- Installatore ---
 calamares
