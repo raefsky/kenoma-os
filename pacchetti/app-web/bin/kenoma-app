@@ -18,6 +18,25 @@ else
     for _ in $(seq 50); do pronto && break; sleep 0.1; done
   fi
 fi
+# Vignetta si apre con Firefox: in Chromium non si riuscivano a spostare le vignette.
+if [ "$app" = vignetta ]; then
+  profilo="$profilo-firefox"
+  mkdir -p "$profilo/chrome"
+  # niente pagine di benvenuto; finestra con la barra del titolo di sistema
+  cat > "$profilo/user.js" <<'PREF'
+user_pref("browser.shell.checkDefaultBrowser", false);
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("trailhead.firstrun.didSeeAboutWelcome", true);
+user_pref("browser.startup.homepage_override.mstone", "ignore");
+user_pref("datareporting.policy.dataSubmissionPolicyBypassNotification", true);
+user_pref("browser.tabs.inTitlebar", 0);
+user_pref("browser.download.useDownloadDir", false);
+user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+PREF
+  # nasconde schede e barra degli indirizzi: sembra un'app, non un browser
+  echo '#TabsToolbar, #nav-bar, #PersonalToolbar { visibility: collapse !important; }' > "$profilo/chrome/userChrome.css"
+  exec firefox-esr --profile "$profilo" --class "$app" --name "$app" --new-window "$url"
+fi
 mkdir -p "$profilo"
 exec ${KENOMA_BROWSER:-chromium} --user-data-dir="$profilo" --class="$app" \
   --no-first-run --no-default-browser-check --app="$url"

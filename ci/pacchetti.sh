@@ -88,7 +88,7 @@ StartupWMClass=$repo
 DESK
   echo "$repo $tag"
 done
-impacchetta "$W" kenoma-app-web "1.$DATA_WEB" "$DATA_WEB" "chromium, python3" "Le app web di Kenoma OS"
+impacchetta "$W" kenoma-app-web "1.$DATA_WEB" "$DATA_WEB" "chromium, firefox-esr, python3" "Le app web di Kenoma OS"
 
 # --- 3. I pacchetti che Roby pubblica nelle release ---
 for coppia in "calendario:calendario-dautore" "pando-wood-wide-web:pando"; do
