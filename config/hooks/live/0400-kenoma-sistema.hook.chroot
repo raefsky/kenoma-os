@@ -4,6 +4,8 @@ export LC_ALL=C.UTF-8
 
 # --- Identita' ---
 sh /usr/local/bin/kenoma-nome
+ls -l /etc/os-release /usr/share/kenoma/versione
+head -n1 /etc/os-release /usr/lib/os-release
 
 # --- Lingua e tastiera predefinite ---
 sed -i 's/^# *it_IT.UTF-8 UTF-8/it_IT.UTF-8 UTF-8/' /etc/locale.gen

@@ -2,7 +2,8 @@
 # Scrive il nome di Kenoma OS nel sistema. Si ripete dopo ogni operazione di apt,
 # perché un aggiornamento di Debian riporterebbe il nome "Debian".
 V=$(cat /usr/share/kenoma/versione 2>/dev/null) || exit 0
-cat > /etc/os-release <<OSR
+# il file vero è in /usr/lib; /etc/os-release deve essere un collegamento
+cat > /usr/lib/os-release <<OSR
 PRETTY_NAME="Kenoma OS $V"
 NAME="Kenoma OS"
 VERSION_ID="$V"
@@ -14,4 +15,5 @@ HOME_URL="https://github.com/raefsky/kenoma-os"
 SUPPORT_URL="https://github.com/raefsky/kenoma-os/issues"
 BUG_REPORT_URL="https://github.com/raefsky/kenoma-os/issues"
 OSR
+ln -sfn ../usr/lib/os-release /etc/os-release
 printf 'Kenoma OS %s \\n \\l\n\n' "$V" > /etc/issue

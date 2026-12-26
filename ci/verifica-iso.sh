@@ -24,7 +24,8 @@ for f in usr/bin/flatpak usr/bin/riseup-vpn; do
   else echo "tolto   $f"; fi
 done
 tmp=$(mktemp -d)
-unsquashfs -q -n -f -d "$tmp/r" "$fs" usr/lib/os-release >/dev/null 2>&1
-cat "$tmp/r/usr/lib/os-release"
+unsquashfs -q -n -f -d "$tmp/r" "$fs" usr/lib/os-release etc/os-release etc/issue usr/share/kenoma/versione >/dev/null 2>&1 || true
+( cd "$tmp/r"; ls -l etc/os-release usr/lib/os-release usr/share/kenoma/versione; head -n3 usr/lib/os-release; cat etc/issue ) || true
+if ! grep -q '^PRETTY_NAME="Kenoma OS' "$tmp/r/usr/lib/os-release"; then echo "MANCA   il nome Kenoma OS"; mancanti=$((mancanti+1)); fi
 rm -rf "$tmp"
 if [ "$mancanti" -gt 0 ]; then echo "ERRORE: l'ISO non ha il contenuto previsto" >&2; exit 1; fi
