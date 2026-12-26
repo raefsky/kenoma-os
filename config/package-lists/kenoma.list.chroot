@@ -134,8 +134,6 @@ sane-utils
 simple-scan
 sane-airscan
 
-# --- VPN gratuita (facoltativa: si toglie con "sudo apt remove riseup-vpn") ---
-riseup-vpn
 
 # --- Installatore ---
 calamares
@@ -174,7 +172,20 @@ packagekit
 package-update-indicator
 gnome-package-updater
 
-# --- Installare file .deb con un doppio clic, e app Flatpak da Flathub ---
+# --- Installare file .deb con un doppio clic ---
 gdebi
-flatpak
 xdg-desktop-portal-gtk
+
+# --- Blocco schermo ---
+xfce4-screensaver
+
+# --- Portachiavi delle password (serve a Proton VPN) e icona nella barra ---
+gnome-keyring
+libpam-gnome-keyring
+gir1.2-ayatanaappindicator3-0.1
+
+# --- Componenti mancanti nella 0.1 ---
+at-spi2-core
+netbase
+network-manager-l10n
+vlc-l10n

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Scrive il nome di Kenoma OS nel sistema. Si ripete dopo ogni operazione di apt,
+# perché un aggiornamento di Debian riporterebbe il nome "Debian".
+V=$(cat /usr/share/kenoma/versione 2>/dev/null) || exit 0
+cat > /etc/os-release <<OSR
+PRETTY_NAME="Kenoma OS $V"
+NAME="Kenoma OS"
+VERSION_ID="$V"
+VERSION="$V (base Debian 13 trixie)"
+VERSION_CODENAME=trixie
+ID=kenoma
+ID_LIKE=debian
+HOME_URL="https://github.com/raefsky/kenoma-os"
+SUPPORT_URL="https://github.com/raefsky/kenoma-os/issues"
+BUG_REPORT_URL="https://github.com/raefsky/kenoma-os/issues"
+OSR
+printf 'Kenoma OS %s \\n \\l\n\n' "$V" > /etc/issue

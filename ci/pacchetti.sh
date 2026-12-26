@@ -37,25 +37,21 @@ CTL
 # --- 1. Kenoma: programmi propri, temi, icone, schermata di avvio, indirizzo degli aggiornamenti ---
 B="$LAVORO/base"
 for p in usr/local/bin usr/local/share/applications usr/share/kenoma usr/share/applications usr/share/icons usr/share/plymouth usr/share/keyrings \
-         etc/xdg/autostart etc/systemd/user etc/chromium/policies etc/apt/sources.list.d; do
+         etc/apt/apt.conf.d/99kenoma-nome etc/xdg/autostart etc/systemd/user etc/chromium/policies etc/apt/sources.list.d; do
   mkdir -p "$B/$(dirname "$p")"
   cp -a "config/includes.chroot_after_packages/$p" "$B/$p"
 done
 rm -rf "$B/usr/share/kenoma/deb"
+cp VERSION "$B/usr/share/kenoma/versione"
 mkdir -p "$B/DEBIAN"
 cat > "$B/DEBIAN/postinst" <<'PI'
 #!/bin/sh
 set -e
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null || true
-# il negozio Flathub per le app Flatpak (serve la rete; se manca, si riprova al prossimo aggiornamento)
-if [ "$1" = configure ] && command -v flatpak >/dev/null; then
-  timeout 60 flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || \
-    echo "Kenoma: Flathub non aggiunto, controlla la rete" >&2
-fi
 # dopo un aggiornamento (non durante la costruzione dell'ISO) rinnova la schermata di avvio
 if [ "$1" = configure ] && [ -n "$2" ] && command -v update-initramfs >/dev/null; then update-initramfs -u || true; fi
 PI
-impacchetta "$B" kenoma-base "1.$DATA_KENOMA" "$DATA_KENOMA" "python3, gdebi, flatpak, xdg-desktop-portal-gtk" "Kenoma OS, programmi e aspetto di base"
+impacchetta "$B" kenoma-base "1.$DATA_KENOMA" "$DATA_KENOMA" "python3, gdebi, xdg-desktop-portal-gtk" "Kenoma OS, programmi e aspetto di base"
 
 # --- 2. Le app web di Roby, dall'ultima release di ciascuna ---
 W="$LAVORO/web"

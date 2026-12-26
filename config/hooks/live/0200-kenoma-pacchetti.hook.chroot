@@ -5,4 +5,3 @@ export LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive
 cartella=/usr/share/kenoma/deb
 apt-get install -y --no-install-recommends -o Dpkg::Options::=--force-confnew "$cartella"/*.deb
 rm -rf "$cartella"
-flatpak remotes --system --columns=name | grep -qx flathub

@@ -16,6 +16,9 @@ fi
 # nella sessione "live" mette sul desktop il lanciatore per installare
 if grep -q 'boot=live' /proc/cmdline 2>/dev/null; then
   mkdir -p "$HOME/Desktop"
+  # in prova da chiavetta lo schermo non si blocca
+  xfconf-query -c xfce4-screensaver -p /lock/enabled -n -t bool -s false 2>/dev/null
+  xfconf-query -c xfce4-screensaver -p /saver/enabled -n -t bool -s false 2>/dev/null
   for f in /usr/share/applications/calamares*.desktop; do
     [ -f "$f" ] || continue
     d="$HOME/Desktop/$(basename "$f")"

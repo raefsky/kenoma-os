@@ -4,7 +4,7 @@ Distro Linux personale, leggera e in italiano, basata su **Debian 13 "trixie"** 
 Aspetto ispirato a macOS ma con identità propria: dock in basso, barra in alto, tema chiaro e scuro
 con cambio automatico, accento arancio come la fenice del logo.
 
-> Stato: **versione 0.1, mai ancora costruita.** Il primo avvio del workflow può dare errori da correggere.
+> Stato: **versione 1.0.**
 
 ## Come funziona (in breve)
 
@@ -37,7 +37,7 @@ Il primo passo del workflow controlla che ogni pacchetto esista in Debian 13 e t
 - **Cartella Fucina:** creata al primo accesso con Podcast, Musica, Scuola, Progetti e App, ciascuna con il suo colore.
 - **Tema:** chiaro dalle 7 alle 19, scuro di sera. Si cambia con `kenoma-tema chiaro|scuro|auto` o da Kenoma Setup.
 - **Programmi:** Firefox ESR, Chromium, Audacity, VLC, KeePassXC, Atril, Timeshift, GParted.
-- **Non inclusi (si installano dopo):** VeraCrypt, OnlyOffice, kDrive. Flatpak con Flathub è già pronto; RiseupVPN è inclusa.
+- **Non inclusi (si installano dopo):** VeraCrypt, OnlyOffice, kDrive. Proton VPN è inclusa (serve un account Proton).
 - **App di Roby:** Calendario d'Autore e Pando (pacchetti .deb delle loro release), vignetta, sottovoce, Tag-liatelle, menabo e phoenix-neocollage (pacchetto kenoma-app-web).
 - **Aggiornamenti:** repository apt firmato su GitHub Pages (workflow "Pubblica gli aggiornamenti", ogni giorno e a ogni modifica). Serve il segreto `KENOMA_CHIAVE` e Pages impostato su "GitHub Actions".
 - **Sicurezza:** firewall attivo, aggiornamenti di sicurezza automatici, AppArmor, impostazioni di kernel più sicure, criteri per Firefox e Chromium, zram al posto di un grande swap.
@@ -59,7 +59,8 @@ Stampante Samsung Xpress M2022 (da provare con il profilo ML-2160 di SpliX, altr
 - [ ] Firefox e Chromium con uBlock Origin
 - [ ] Stampa e scansione con HP Envy 4527
 - [ ] Stampante Samsung
-- [ ] RiseupVPN: si collega e l'icona compare nella barra
+- [ ] Proton VPN: si accede, si collega e l'icona compare nella barra
+- [ ] Blocca schermo dal menu in alto a destra
 - [ ] Secure Boot (se attivo nel BIOS)
 
 ## Da fare nelle prossime versioni

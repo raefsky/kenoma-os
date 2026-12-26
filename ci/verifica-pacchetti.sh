@@ -22,6 +22,10 @@ while read -r p; do
   fi
 done < "$LISTA"
 
+echo "== Paperwork (prova di installazione, da Kenoma Setup) =="
+apt-get install -s --install-recommends paperwork-gtk paperwork-gtk-l10n-en tesseract-ocr-ita tesseract-ocr-eng aspell-it sane-airscan >/dev/null \
+  && echo "Paperwork: installabile" || echo "ATTENZIONE: Paperwork non installabile"
+
 echo "== Pacchetti opzionali (non bloccano la costruzione) =="
 while read -r p; do
   p="${p%%#*}"; p="$(echo "$p" | xargs)"

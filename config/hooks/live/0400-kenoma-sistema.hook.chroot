@@ -3,19 +3,7 @@
 export LC_ALL=C.UTF-8
 
 # --- Identita' ---
-cat > /etc/os-release <<OSR
-PRETTY_NAME="Kenoma OS 0.1"
-NAME="Kenoma OS"
-VERSION_ID="0.1"
-VERSION="0.1 (base Debian 13 trixie)"
-VERSION_CODENAME=trixie
-ID=kenoma
-ID_LIKE=debian
-HOME_URL="https://github.com/raefsky/kenoma-os"
-SUPPORT_URL="https://github.com/raefsky/kenoma-os/issues"
-BUG_REPORT_URL="https://github.com/raefsky/kenoma-os/issues"
-OSR
-echo "Kenoma OS 0.1 \n \l" > /etc/issue
+sh /usr/local/bin/kenoma-nome
 
 # --- Lingua e tastiera predefinite ---
 sed -i 's/^# *it_IT.UTF-8 UTF-8/it_IT.UTF-8 UTF-8/' /etc/locale.gen
