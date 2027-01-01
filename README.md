@@ -39,6 +39,7 @@ Il primo passo del workflow controlla che ogni pacchetto esista in Debian 13 e t
 - **Programmi:** Firefox ESR, Chromium, Audacity, VLC, KeePassXC, Atril, Timeshift, GParted.
 - **Non inclusi (si installano dopo):** VeraCrypt, OnlyOffice, kDrive. Nessuna VPN inclusa.
 - **App di Roby:** Calendario d'Autore e Pando (pacchetti .deb delle loro release), vignetta, sottovoce, Tag-liatelle, menabo e phoenix-neocollage (pacchetto kenoma-app-web).
+- **Kenoma Viewer:** visualizzatore di immagini per Linux (repository kenoma-viewer-linux, pacchetto kenoma-viewer).
 - **Aggiornamenti:** repository apt firmato su GitHub Pages (workflow "Pubblica gli aggiornamenti", ogni giorno e a ogni modifica). Serve il segreto `KENOMA_CHIAVE` e Pages impostato su "GitHub Actions".
 - **Sicurezza:** firewall attivo, aggiornamenti di sicurezza automatici, AppArmor, impostazioni di kernel più sicure, criteri per Firefox e Chromium, zram al posto di un grande swap.
 

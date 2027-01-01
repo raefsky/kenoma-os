@@ -98,4 +98,14 @@ for coppia in "calendario:calendario-dautore" "pando-wood-wide-web:pando"; do
   [ "$(dpkg-deb -f "$USCITA/$file" Package)" = "$nome" ]
   echo "$repo $tag"
 done
+# --- 4. Kenoma Viewer (visualizzatore di immagini): usa l'ultima release, se non c'è ancora usa il ramo principale ---
+repo=kenoma-viewer-linux
+tag=$(ultima_release "$repo")
+dir="$LAVORO/$repo"
+git clone -q --depth 1 ${tag:+--branch "$tag"} "https://github.com/raefsky/$repo.git" "$dir"
+bash "$dir/costruisci-deb.sh" >/dev/null
+file=$(ls "$dir"/uscita/kenoma-viewer_*_all.deb | head -1)
+[ "$(dpkg-deb -f "$file" Package)" = "kenoma-viewer" ]
+cp "$file" "$USCITA/"
+echo "$repo ${tag:-ramo principale}"
 ls -l "$USCITA"
